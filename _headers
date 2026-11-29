@@ -4,3 +4,16 @@
 /assets/meguri/top-account.js
   Cache-Control: public, max-age=0, must-revalidate
   X-Content-Type-Options: nosniff
+
+/assets/site-icons/*
+  Cache-Control: public, max-age=31536000, immutable
+  X-Content-Type-Options: nosniff
+/favicon.ico
+  Cache-Control: public, max-age=3600, must-revalidate
+  X-Content-Type-Options: nosniff
+/apple-touch-icon.png
+  Cache-Control: public, max-age=3600, must-revalidate
+  X-Content-Type-Options: nosniff
+/apple-touch-icon-precomposed.png
+  Cache-Control: public, max-age=3600, must-revalidate
+  X-Content-Type-Options: nosniff

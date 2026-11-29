@@ -1,0 +1,2 @@
+// Public browser/bookmark icons; no authentication or checkout behavior changes.
+export const siteIconHead = "<link rel=\"icon\" href=\"/favicon.ico?v=20261130-e9d83be3\" sizes=\"16x16 32x32 48x48 256x256\" type=\"image/x-icon\"><link rel=\"icon\" href=\"/assets/site-icons/20261130-e9d83be3/icon-32.png\" sizes=\"32x32\" type=\"image/png\"><link rel=\"icon\" href=\"/assets/site-icons/20261130-e9d83be3/icon-192.png\" sizes=\"192x192\" type=\"image/png\"><link rel=\"apple-touch-icon\" href=\"/assets/site-icons/20261130-e9d83be3/icon-180.png\" sizes=\"180x180\">";
