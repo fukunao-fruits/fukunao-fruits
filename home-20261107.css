@@ -201,7 +201,7 @@ summary::-webkit-details-marker { display: none; }
   h2 { font-size: 27px; margin: 10px 0 18px; }
   .bar { min-height: 62px; }
   .brand { font-size: 18px; }
-  .hero { min-height: auto; padding: 28px 0 32px; background: radial-gradient(ellipse 135% 110% at 15% 58%,rgba(247,244,237,.95) 0%,rgba(247,244,237,.78) 49%,rgba(247,244,237,.12) 100%),url('assets/onomichi-hero.webp') 58% center/cover; }
+  .hero { min-height: auto; padding: 28px 0 32px; background: radial-gradient(ellipse 135% 110% at 15% 58%,rgba(247,244,237,.95) 0%,rgba(247,244,237,.78) 49%,rgba(247,244,237,.12) 100%),url('assets/onomichi-hero-mobile.webp') 58% center/cover; }
   .hero-logo { width: 228px; height: 108px; margin: 0 0 8px -37px; }
   .hero h1 { font-size: clamp(30px,8.6vw,42px); letter-spacing: .06em; line-height: 1.5; }
   .hero-lead { font-size: 14px; line-height: 1.9; max-width: 350px; }
@@ -272,4 +272,12 @@ summary::-webkit-details-marker { display: none; }
   .bar { gap: 12px; }
   .desktop-nav > a, .desktop-nav summary { padding-inline: 8px; }
   .desktop-nav .nav-buy { padding-inline: 14px; gap: 10px; margin-left: 6px; }
+}
+
+@media (max-width:760px) {
+  .hero-lead { font-size: 16px; letter-spacing: .025em; }
+  .instagram-modal__close { min-width:44px; min-height:44px; }
+  .mobile-menu nav { overscroll-behavior:contain; }
+  .mobile-menu a, .mobile-menu summary, .home-cart { touch-action:manipulation; }
+  .mobile-menu a:focus-visible, .mobile-menu summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 }

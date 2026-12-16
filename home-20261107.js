@@ -7,7 +7,7 @@
       const isFeaturedPost = sourceImage.hasAttribute('data-instagram-featured');
       const videoBlock = document.createElement('div');
       if (isFeaturedPost) videoBlock.dataset.instagramFeatured = 'true';
-      videoBlock.innerHTML = '<div class="instagram-video"><img src="' + originalImage + '" alt="おすすめフルーツ"></div><div class="instagram-video__actions"><button class="instagram-open" type="button">Instagramの投稿を見る ↗</button></div>';
+      videoBlock.innerHTML = '<div class="instagram-video"><img loading="lazy" decoding="async" src="' + originalImage + '" alt="おすすめフルーツ"></div><div class="instagram-video__actions"><button class="instagram-open" type="button">Instagramの投稿を見る ↗</button></div>';
       sourceImage.replaceWith(videoBlock);
       videoBlock.querySelector('.instagram-open').addEventListener('click', () => {
         const postUrl = videoBlock.dataset.instagramPostUrl || instagramPostUrl;
@@ -31,17 +31,18 @@
     // 投稿の選択は既存の /admin 画面で行えるため、HTMLを書き換えずに更新されます。
     const featuredVideoBlock = document.querySelector('[data-instagram-featured="true"]');
     if (featuredVideoBlock) {
-      fetch('/api/featured')
+      const loadFeatured = () => fetch('/api/featured')
         .then(response => response.ok ? response.json() : null)
         .then(post => {
           if (!post) return;
           const media = featuredVideoBlock.querySelector('.instagram-video img, .instagram-video video');
           const image = post.image_url || media?.src;
           featuredVideoBlock.dataset.instagramPostUrl = post.permalink || instagramPostUrl;
-          if (post.video_url) {
+          const quiet = window.matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
+          if (post.video_url && !quiet) {
             const video = document.createElement('video');
             video.muted = true;
-            video.autoplay = true;
+            video.autoplay = !('IntersectionObserver' in window);
             video.loop = true;
             video.playsInline = true;
             video.preload = 'metadata';
@@ -57,13 +58,28 @@
               }
             }, { once: true });
             media?.replaceWith(video);
-            video.play().catch(() => {});
+            if ('IntersectionObserver' in window) {
+              const playback = new IntersectionObserver(([entry]) => {
+                if (entry.isIntersecting) video.play().catch(() => {});
+                else video.pause();
+              });
+              playback.observe(video);
+              video.addEventListener('error', () => playback.disconnect(), {once:true});
+            } else video.play().catch(() => {});
           } else if (image && media) {
             media.src = image;
             media.alt = post.caption ? `Instagram投稿：${post.caption.slice(0, 60)}` : '福直フルーツのInstagram投稿';
           }
         })
         .catch(() => {});
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(([entry]) => {
+          if (!entry.isIntersecting) return;
+          observer.disconnect();
+          loadFeatured();
+        }, {rootMargin:'320px 0px'});
+        observer.observe(featuredVideoBlock);
+      } else loadFeatured();
     }
 
 
